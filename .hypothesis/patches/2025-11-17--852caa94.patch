@@ -1,0 +1,18 @@
+From HEAD Mon Sep 17 00:00:00 2001
+From: Hypothesis 6.148.1 <no-reply@hypothesis.works>
+Date: Sun, 16 Nov 2025 21:08:09
+Subject: [PATCH] Hypothesis: add explicit examples
+
+---
+--- ./tests\test_krs_service.py
++++ ./tests\test_krs_service.py
+@@ -54,6 +54,9 @@
+ 
+ 
+ @given(st.lists(st.integers(min_value=1, max_value=6), min_size=1, max_size=12))
++@example(
++    credits_list=[5, 1, 2, 3, 6, 3, 3, 3, 3, 1, 1, 1],
++).via('discovered failure')
+ def test_total_sks_property(credits_list):
+     # Create many courses with generated credits and try to add them
+     with tempfile.TemporaryDirectory() as d:
